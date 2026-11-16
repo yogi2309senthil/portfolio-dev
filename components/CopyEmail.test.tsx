@@ -12,8 +12,11 @@ function stubClipboard(writeText: ReturnType<typeof vi.fn>) {
 }
 
 describe('CopyEmail', () => {
+  const originalLocation = window.location;
+
   afterEach(() => {
     vi.restoreAllMocks();
+    Object.defineProperty(window, 'location', { value: originalLocation, configurable: true, writable: true });
   });
 
   it('copies the email address and shows confirmation, then reverts', async () => {
@@ -32,19 +35,18 @@ describe('CopyEmail', () => {
 
   it('falls back to a mailto link when the clipboard API fails', async () => {
     stubClipboard(vi.fn().mockRejectedValue(new Error('denied')));
-
-    const originalLocation = window.location;
-    // @ts-expect-error -- simplified location stub for the assertion below
-    delete window.location;
-    window.location = { ...originalLocation, href: '' } as Location;
+    const hrefSetter = vi.fn();
+    Object.defineProperty(window, 'location', {
+      value: { get href() { return ''; }, set href(value: string) { hrefSetter(value); } },
+      configurable: true,
+      writable: true,
+    });
 
     render(<CopyEmail />);
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /copy email/i }));
     });
 
-    await vi.waitFor(() => expect(window.location.href).toBe(`mailto:${site.email}`));
-
-    window.location = originalLocation;
+    await vi.waitFor(() => expect(hrefSetter).toHaveBeenCalledWith(`mailto:${site.email}`));
   });
 });
