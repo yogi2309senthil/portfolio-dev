@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from 'next';
+import { MotionConfig } from 'framer-motion';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { site } from '@/lib/site';
+import { easeOut } from '@/lib/motion';
+import './globals.css';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export const metadata: Metadata = {
+  title: {
+    default: `${site.name} — AI Engineer & Developer`,
+    template: `%s | ${site.name}`,
+  },
+  description:
+    'Portfolio of Yogeshwaran Senthilkumar, AI Application Developer and Forward Deployed Engineer building document intelligence, reliable APIs and Azure delivery pipelines.',
+  applicationName: `${site.name} Portfolio`,
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  openGraph: {
+    title: `${site.name} — AI Engineer & Developer`,
+    description: 'Selected engineering work across Document AI, backend services, and cloud delivery.',
+    type: 'website',
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#f6f6f3',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        <MotionConfig reducedMotion="user" transition={{ duration: 0.7, ease: easeOut }}>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <ScrollProgress />
+          <Header />
+          {children}
+          <Footer />
+        </MotionConfig>
+      </body>
+    </html>
+  );
+}
