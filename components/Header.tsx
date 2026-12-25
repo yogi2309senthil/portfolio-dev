@@ -25,7 +25,7 @@ export function Header() {
       <div className="header-inner container">
         <Link href="/" className="logo" aria-label="Yogeshwaran Senthilkumar, home" onClick={() => setMenuOpen(false)}>
           <span className="logo-mark" aria-hidden="true">y</span>
-          <span className="logo-wordmark">Yogeshwaran</span>
+          <span className="logo-wordmark">Yogeshwaran<i className="caret" aria-hidden="true" /></span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}

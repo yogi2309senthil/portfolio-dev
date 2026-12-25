@@ -6,8 +6,9 @@ A vibrant, responsive portfolio for Yogeshwaran Senthilkumar, focused on selecte
 
 - Next.js 15 App Router and React 19
 - TypeScript with strict mode
-- Custom, responsive CSS (no CSS/UI component dependency), set in Poppins
-- Framer Motion for scroll effects and a canvas hero illustration (`lib/tileField.ts`)
+- Custom, responsive CSS (no CSS/UI component dependency), set in Poppins, JetBrains Mono and Doto
+- Framer Motion for scroll effects and canvas art (`lib/tileField.ts`, `components/RibbonArt.tsx`)
+- An interactive terminal; add commands in `lib/terminal.ts`
 - Native SVG, semantic HTML and accessible interactive controls
 - Vercel-compatible static project routes
 

@@ -6,9 +6,9 @@ import { useReducedMotion } from 'framer-motion';
 import { createTileField, type TileField } from '@/lib/tileField';
 
 const shapes = [
-  { id: 'marigold', label: 'Documents' },
+  { id: 'cobalt', label: 'Documents' },
   { id: 'orchid', label: 'APIs' },
-  { id: 'lagoon', label: 'Delivery' },
+  { id: 'sunset', label: 'Delivery' },
 ] as const;
 
 const CYCLE_MS = 5200;

@@ -6,7 +6,9 @@ import { GradientField } from '@/components/GradientField';
 import { HeroVisual } from '@/components/HeroVisual';
 import { ProjectArtwork } from '@/components/ProjectArtwork';
 import { Reveal } from '@/components/Reveal';
+import { RibbonArt } from '@/components/RibbonArt';
 import { ScrollWords } from '@/components/ScrollWords';
+import { Terminal } from '@/components/Terminal';
 import { TimelineRail } from '@/components/TimelineRail';
 import { projects } from '@/lib/projects';
 import { capabilities, experience, site } from '@/lib/site';
@@ -14,7 +16,7 @@ import { capabilities, experience, site } from '@/lib/site';
 export default function HomePage() {
   return (
     <main id="main-content">
-      <section className="hero" data-accent="marigold" aria-labelledby="hero-title">
+      <section className="hero" data-accent="cobalt" aria-labelledby="hero-title">
         <div className="container hero-layout">
           <div className="hero-copy">
             <Reveal as="h1" index={0} id="hero-title">
@@ -83,6 +85,7 @@ export default function HomePage() {
           <ScrollWords id="statement-heading" text="The best AI systems don’t stop at the demo. They handle unpredictable inputs, failed requests, strict data contracts, and the people depending on them." />
           <p>That&apos;s the work I care about.</p>
         </div>
+        <RibbonArt />
       </section>
 
       <section className="section" id="expertise" aria-labelledby="expertise-heading">
@@ -105,9 +108,8 @@ export default function HomePage() {
 
       <section className="section about" id="about" aria-labelledby="about-heading">
         <div className="container about-grid">
-          <Reveal as="div" className="about-creed">
-            <GradientField />
-            <p><span>Understand deeply.</span> <span>Design simply.</span> <span>Ship responsibly.</span></p>
+          <Reveal as="div">
+            <Terminal />
           </Reveal>
           <Reveal as="div" index={1} className="about-content">
             <h2 id="about-heading">I work across the whole problem.</h2>
@@ -146,6 +148,7 @@ export default function HomePage() {
       <section className="contact" id="contact" aria-labelledby="contact-heading">
         <div className="contact-panel">
           <GradientField />
+          <RibbonArt tone="light" />
           <Reveal as="div" className="contact-inner">
             <h2 id="contact-heading">Have a complex problem? Let&apos;s talk.</h2>
             <p>AI applications, document workflows, API architecture, or simply a good technical conversation — my inbox is open.</p>

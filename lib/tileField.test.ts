@@ -31,7 +31,7 @@ describe('createTileField', () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
     const raf = vi.fn();
     vi.stubGlobal('requestAnimationFrame', raf);
-    const ctx = { clearRect: vi.fn(), beginPath: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), setTransform: vi.fn() };
+    const ctx = { clearRect: vi.fn(), beginPath: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), setTransform: vi.fn(), fillText: vi.fn() };
     const canvas = document.createElement('canvas');
     Object.defineProperties(canvas, {
       clientWidth: { value: 400 },

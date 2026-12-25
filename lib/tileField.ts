@@ -1,4 +1,4 @@
-/** Tiles that scatter, then sort themselves into one of three shapes. */
+/** Loose code characters that sort themselves into tiles, forming one of three shapes. */
 
 type RGB = [number, number, number];
 type Point = { x: number; y: number };
@@ -9,6 +9,7 @@ type Tile = Point & {
   release: number;
   stiffness: number;
   seed: number;
+  glyph: string;
 };
 
 export type TileField = {
@@ -18,12 +19,13 @@ export type TileField = {
 };
 
 const palettes: RGB[][] = [
-  [[255, 196, 0], [255, 112, 32], [240, 38, 104]],
-  [[255, 77, 109], [217, 23, 150], [106, 43, 232]],
-  [[86, 60, 240], [20, 110, 245], [0, 190, 190]],
+  [[0, 170, 255], [0, 100, 255], [112, 43, 255]],
+  [[112, 43, 255], [190, 30, 220], [255, 46, 126]],
+  [[255, 46, 126], [255, 96, 70], [255, 168, 28]],
 ];
 
 const GRID = 34;
+const GLYPHS = '{}[]()<>/=;:01#$&*+'.split('');
 
 export function mixPalette(stops: RGB[], t: number): RGB {
   const scaled = Math.min(Math.max(t, 0), 1) * (stops.length - 1);
@@ -74,6 +76,7 @@ export function createTileField(canvas: HTMLCanvasElement, still: boolean): Tile
   });
   const count = Math.max(...cells.map((list) => list.length));
 
+  const family = getComputedStyle(canvas).fontFamily || 'monospace';
   let width = 0;
   let height = 0;
   let pitch = 12;
@@ -85,7 +88,8 @@ export function createTileField(canvas: HTMLCanvasElement, still: boolean): Tile
   const pointer: Point = { x: -9999, y: -9999 };
 
   const tiles: Tile[] = Array.from({ length: count }, () => ({
-    x: 0, y: 0, vx: 0, vy: 0, color: [255, 160, 20], release: 0,
+    x: 0, y: 0, vx: 0, vy: 0, color: [0, 100, 255], release: 0,
+    glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
     stiffness: 0.018 + Math.random() * 0.03,
     seed: Math.random() * Math.PI * 2,
   }));
@@ -102,11 +106,19 @@ export function createTileField(canvas: HTMLCanvasElement, still: boolean): Tile
 
   function draw(time: number) {
     ctx!.clearRect(0, 0, width, height);
+    ctx!.font = `700 ${pitch * 1.25}px ${family}`;
+    ctx!.textAlign = 'center';
+    ctx!.textBaseline = 'middle';
     tiles.forEach((tile, index) => {
       if (index >= cells[shape].length && Math.hypot(tile.vx, tile.vy) < 0.05) return;
       const pulse = still ? 1 : 1 + 0.13 * Math.sin(time * 0.0018 + tile.x * 0.013 + tile.y * 0.009);
       const size = pitch * 0.74 * pulse;
       ctx!.fillStyle = `rgb(${tile.color[0] | 0},${tile.color[1] | 0},${tile.color[2] | 0})`;
+      const target = targetFor(index);
+      if (Math.hypot(target.x - tile.x, target.y - tile.y) > pitch * 1.1) {
+        ctx!.fillText(tile.glyph, tile.x, tile.y);
+        return;
+      }
       ctx!.beginPath();
       ctx!.roundRect(tile.x - size / 2, tile.y - size / 2, size, size, size * 0.3);
       ctx!.fill();
