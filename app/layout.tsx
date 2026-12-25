@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Doto, JetBrains_Mono, Poppins } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
+import { CommandPalette } from '@/components/CommandPalette';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           {children}
           <Footer />
+          <CommandPalette />
         </MotionConfig>
       </body>
     </html>

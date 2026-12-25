@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="case-hero-panel">
           <GradientField />
           <div className="case-hero-inner">
-            <Link href="/#work" className="back-link"><span aria-hidden="true">←</span> All projects</Link>
+            <Link href="/work" className="back-link"><span aria-hidden="true">←</span> All work</Link>
             <Reveal as="div" className="case-heading">
               <h1>{project.title}</h1>
               <p>{project.overview}</p>

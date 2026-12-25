@@ -45,12 +45,19 @@ The Hobby tier is available for eligible personal and non-commercial use subject
 
 ```text
 app/
-  page.tsx                   Homepage
+  page.tsx                   Homepage: hero, widgets, projects
+  work/page.tsx              All projects, with a technology picker
+  about/page.tsx             Background, stack and career
+  contact/page.tsx           Email composer and contact details
   layout.tsx                 Layout, metadata, header and footer
   globals.css                Design tokens, layout and breakpoints
   not-found.tsx              Accessible fallback page
   work/[slug]/page.tsx       Case-study pages with static parameters
 components/
+  widgets/                   Pipeline, clock, documents, stack and career widgets
+  CommandPalette.tsx         Quick search (Cmd/Ctrl + K)
+  WorkIndex.tsx              Project list and technology picker
+  ContactComposer.tsx        Prepares an email draft in the visitor's mail app
   Header.tsx                 Responsive navigation
   Footer.tsx                 Footer links
   CopyEmail.tsx              Clipboard interaction with mailto fallback
@@ -60,6 +67,8 @@ components/
 lib/
   site.ts                    Bio, contact information, capabilities, career
   projects.ts                Case-study content, stage diagrams and decisions
+  career.ts                  Dates for the career chart
+  commands.ts                Entries in the quick search
 public/
   Yogeshwaran_Senthilkumar_Public_Resume.pdf
 ```
@@ -68,6 +77,7 @@ public/
 
 - **Contact**: Edit `lib/site.ts` to update your email and location.
 - **Selected work**: Edit `lib/projects.ts` — each project automatically gets a homepage card and detailed case-study route.
+- **Career**: Edit `experience` in `lib/site.ts` and the matching dates in `lib/career.ts`.
 - **Visuals**: Edit `components/ProjectArtwork.tsx` and `components/HeroVisual.tsx`.
 - **Styling**: Edit `app/globals.css` for the palette, layout, motion and responsive breakpoints.
 - **Résumé**: Replace `public/Yogeshwaran_Senthilkumar_Public_Resume.pdf`, and adjust `resumePath` in `lib/site.ts` if renaming it.

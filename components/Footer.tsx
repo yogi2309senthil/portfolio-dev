@@ -10,8 +10,9 @@ export function Footer() {
           <span>Built with intent. Designed to last.</span>
         </div>
         <div className="footer-links">
-          <Link href="/#work">Projects</Link>
-          <Link href="/#about">About</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
           <a href={`mailto:${site.email}`}>Email</a>
           <a href={site.resumePath} target="_blank" rel="noopener noreferrer">Résumé</a>
         </div>

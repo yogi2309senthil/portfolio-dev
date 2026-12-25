@@ -6,9 +6,9 @@ import { Header } from './Header';
 describe('Header', () => {
   it('renders the primary navigation links', () => {
     render(<Header />);
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/#work');
-    expect(screen.getByRole('link', { name: 'Expertise' })).toHaveAttribute('href', '/#expertise');
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/#about');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
   });
 
   it('opens and closes the mobile menu on toggle', async () => {
@@ -33,7 +33,7 @@ describe('Header', () => {
 
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
     const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i });
-    await user.click(within(mobileNav).getByRole('link', { name: /projects/i }));
+    await user.click(within(mobileNav).getByRole('link', { name: /work/i }));
 
     await waitForElementToBeRemoved(() => screen.queryByRole('navigation', { name: /mobile navigation/i }));
   });
