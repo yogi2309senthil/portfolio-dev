@@ -7,8 +7,8 @@ import { createTileField, type TileField } from '@/lib/tileField';
 
 const shapes = [
   { id: 'cobalt', label: 'Documents' },
-  { id: 'orchid', label: 'APIs' },
-  { id: 'sunset', label: 'Delivery' },
+  { id: 'midnight', label: 'APIs' },
+  { id: 'sky', label: 'Delivery' },
 ] as const;
 
 const CYCLE_MS = 5200;

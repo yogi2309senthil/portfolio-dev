@@ -8,13 +8,13 @@ describe('ProjectArtwork', () => {
     expect(screen.getByText('financial_report.pdf')).toBeInTheDocument();
   });
 
-  it('renders the API illustration for the orchid accent', () => {
-    render(<ProjectArtwork accent="orchid" />);
+  it('renders the API illustration for the midnight accent', () => {
+    render(<ProjectArtwork accent="midnight" />);
     expect(screen.getByText('/v1/process')).toBeInTheDocument();
   });
 
-  it('renders the pipeline illustration for the sunset accent', () => {
-    render(<ProjectArtwork accent="sunset" />);
+  it('renders the pipeline illustration for the sky accent', () => {
+    render(<ProjectArtwork accent="sky" />);
     expect(screen.getByText('BUILD / TEST / DEPLOY')).toBeInTheDocument();
   });
 

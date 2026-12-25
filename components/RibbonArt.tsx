@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 const LINES = 64;
-const STOPS = ['#00aaff', '#0064ff', '#702bff', '#ff2e7e', '#ffa81c'];
+const STOPS = ['#8fcbff', '#2f8dff', '#0a4dff', '#0a2a8c', '#3d9bff'];
 
 /** Generative art: fine lines twisting together like a silk ribbon. */
 export function RibbonArt({ tone = 'spectrum' }: { tone?: 'spectrum' | 'light' }) {

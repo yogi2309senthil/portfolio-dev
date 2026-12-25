@@ -21,7 +21,7 @@ export function ProjectArtwork({ accent, compact = false }: Props) {
           </div>
         </>
       )}
-      {accent === 'orchid' && (
+      {accent === 'midnight' && (
         <>
           <div className="art-route"><span>Client</span><i /><strong>API</strong><i /><span>Service</span></div>
           <div className="art-code art-request">
@@ -31,7 +31,7 @@ export function ProjectArtwork({ accent, compact = false }: Props) {
           </div>
         </>
       )}
-      {accent === 'sunset' && (
+      {accent === 'sky' && (
         <div className="art-code art-pipeline">
           <span className="art-title">BUILD / TEST / DEPLOY</span>
           <div className="art-stage"><span>Dev</span><i><b /></i></div>
