@@ -22,20 +22,18 @@ export function WorkIndex() {
             <button key={name} type="button" aria-pressed={tech === name} onClick={() => setTech(tech === name ? null : name)}>{name}</button>
           ))}
         </div>
-        <p role="status">{tech ? `${tech}: ${matches.length} of ${projects.length} projects` : `${projects.length} projects`}</p>
+        <p role="status">{tech ? `${tech}: ${matches.length} of ${projects.length} projects` : ''}</p>
       </div>
       <ul className="work-list">
         {projects.map((project) => (
           <li key={project.slug} data-dimmed={!matches.includes(project)}>
-            <Link href={`/work/${project.slug}`} className={`work-row accent-${project.accent}`}>
-              <div className="work-art"><ProjectArtwork accent={project.accent} /></div>
+            <Link href={`/work/${project.slug}`} className="work-row">
+              <div className="project-panel"><ProjectArtwork accent={project.accent} /></div>
               <div className="work-info">
                 <h2>{project.shortTitle}</h2>
                 <p>{project.teaser}</p>
-                <dl>
-                  {project.highlights.map((item) => <div key={item.label}><dt>{item.value}</dt><dd>{item.label}</dd></div>)}
-                </dl>
-                <span className="project-card-cta">Read case study <Arrow /></span>
+                <p className="work-tech">{project.stack.join(', ')}</p>
+                <span className="text-link">Read case study <Arrow /></span>
               </div>
             </Link>
           </li>

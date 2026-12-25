@@ -1,4 +1,4 @@
-import { render, screen, waitForElementToBeRemoved, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Header } from './Header';
@@ -35,6 +35,6 @@ describe('Header', () => {
     const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i });
     await user.click(within(mobileNav).getByRole('link', { name: /work/i }));
 
-    await waitForElementToBeRemoved(() => screen.queryByRole('navigation', { name: /mobile navigation/i }));
+    await waitFor(() => expect(screen.queryByRole('navigation', { name: /mobile navigation/i })).not.toBeInTheDocument());
   });
 });

@@ -23,7 +23,7 @@ export function ContactComposer() {
         Your message
         <textarea rows={6} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="What are you trying to solve?" />
       </label>
-      <a className="btn btn-dark" href={composeMail(topic, message)}>Continue in your email app</a>
+      <a className="btn" href={composeMail(topic, message)}>Continue in your email app</a>
       <p>This opens a draft for you to check and send.</p>
     </div>
   );

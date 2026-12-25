@@ -15,7 +15,7 @@ describe('ProjectArtwork', () => {
 
   it('renders the pipeline illustration for the sky accent', () => {
     render(<ProjectArtwork accent="sky" />);
-    expect(screen.getByText('BUILD / TEST / DEPLOY')).toBeInTheDocument();
+    expect(screen.getByText('azure-pipelines.yml')).toBeInTheDocument();
   });
 
   it('applies the compact modifier class when requested', () => {

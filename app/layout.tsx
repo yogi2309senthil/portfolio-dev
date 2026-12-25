@@ -1,33 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Doto, JetBrains_Mono, Poppins } from 'next/font/google';
+import { JetBrains_Mono, Poppins } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/CommandPalette';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { ScrollProgress } from '@/components/ScrollProgress';
 import { site } from '@/lib/site';
 import { easeOut } from '@/lib/motion';
 import './globals.css';
 
 const poppins = Poppins({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
 const mono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400'],
   variable: '--font-mono',
-  display: 'swap',
-});
-
-// Dot-matrix face that echoes the hero tiles. Large sizes only.
-const dots = Doto({
-  subsets: ['latin'],
-  weight: ['900'],
-  variable: '--font-dots',
   display: 'swap',
 });
 
@@ -58,11 +49,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${mono.variable} ${dots.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${mono.variable}`}>
       <body>
         <MotionConfig reducedMotion="user" transition={{ duration: 0.7, ease: easeOut }}>
           <a className="skip-link" href="#main-content">Skip to content</a>
-          <ScrollProgress />
           <Header />
           {children}
           <Footer />

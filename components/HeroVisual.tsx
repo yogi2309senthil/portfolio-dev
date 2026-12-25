@@ -35,8 +35,6 @@ export function HeroVisual() {
 
   useEffect(() => {
     fieldRef.current?.show(active);
-    // The hero copy picks its gradient up from this attribute.
-    stageRef.current?.closest<HTMLElement>('.hero')?.setAttribute('data-accent', shapes[active].id);
   }, [active, reduceMotion]);
 
   useEffect(() => {
@@ -51,8 +49,6 @@ export function HeroVisual() {
     const rect = el.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    el.style.setProperty('--mx', `${x}px`);
-    el.style.setProperty('--my', `${y}px`);
     fieldRef.current?.point(x, y);
   }
 

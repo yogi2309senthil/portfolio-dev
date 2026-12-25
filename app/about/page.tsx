@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
 import { Arrow } from '@/components/Arrow';
-import { ContactPanel } from '@/components/ContactPanel';
 import { Reveal } from '@/components/Reveal';
-import { RibbonArt } from '@/components/RibbonArt';
-import { ScrollWords } from '@/components/ScrollWords';
+import { Terminal } from '@/components/Terminal';
 import { TimelineRail } from '@/components/TimelineRail';
-import { projects } from '@/lib/projects';
 import { capabilities, experience, site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -21,17 +18,19 @@ export default function AboutPage() {
         <Reveal as="h1">I work across the whole problem.</Reveal>
         <Reveal as="p" index={1}>I&apos;m Yogeshwaran Senthilkumar, an AI application developer with a background in backend systems and client-facing delivery.</Reveal>
         <Reveal as="div" index={2}>
-          <a className="btn btn-outline" href={site.resumePath} target="_blank" rel="noopener noreferrer">View résumé <Arrow diagonal /></a>
+          <a className="text-link" href={site.resumePath} target="_blank" rel="noopener noreferrer">View résumé <Arrow diagonal /></a>
         </Reveal>
       </section>
-      <div className="about-ribbon"><RibbonArt /></div>
 
       <section className="container about-story">
-        <p>I like finding the shape of an ambiguous problem, making its trade-offs understandable, and turning it into software that can be maintained long after the first release.</p>
-        <p>My work spans requirements workshops, building services and AI workflows, third-party integrations, infrastructure pipelines, stakeholder demos, and UAT support.</p>
+        <div>
+          <p>I like finding the shape of an ambiguous problem, making its trade-offs understandable, and turning it into software that can be maintained long after the first release.</p>
+          <p>My work spans requirements workshops, building services and AI workflows, third-party integrations, infrastructure pipelines, stakeholder demos, and UAT support.</p>
+        </div>
+        <Terminal />
       </section>
 
-      <section className="numbers" aria-label="Experience highlights">
+      <section className="section" aria-label="Experience highlights">
         <Reveal as="div" className="container numbers-grid">
           <div>
             <strong><AnimatedCounter value={100} />K+</strong>
@@ -48,22 +47,17 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="statement about-creed" aria-labelledby="creed-heading">
-        <div className="container"><ScrollWords id="creed-heading" text="Understand deeply. Design simply. Ship responsibly." /></div>
-      </section>
-
       <section className="section" id="expertise" aria-labelledby="expertise-heading">
         <div className="container">
-          <Reveal as="div" className="section-intro">
-            <h2 id="expertise-heading">A focused stack, chosen for the problem.</h2>
-            <p>Technology is a means to an outcome. My stack connects the intelligence layer with reliable services and repeatable delivery.</p>
-          </Reveal>
+          <h2 id="expertise-heading" className="section-heading">A focused stack.</h2>
           <div className="capabilities">
             {capabilities.map((capability, index) => (
-              <Reveal as="article" className={`capability accent-${projects[index].accent}`} key={capability.title} index={index} step={0.06}>
+              <Reveal as="article" className="capability" key={capability.title} index={index} step={0.06}>
                 <h3>{capability.title}</h3>
-                <p>{capability.description}</p>
-                <div className="tags">{capability.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                <div>
+                  <p>{capability.description}</p>
+                  <p>{capability.skills.join(', ')}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -72,10 +66,7 @@ export default function AboutPage() {
 
       <section className="section" id="experience" aria-labelledby="career-heading">
         <div className="container career-grid">
-          <Reveal as="div" className="career-intro">
-            <h2 id="career-heading">Experience, in practice.</h2>
-            <p>Growing from hands-on software quality work to full-lifecycle AI and engineering delivery.</p>
-          </Reveal>
+          <h2 id="career-heading">Experience</h2>
           <div className="timeline">
             <TimelineRail />
             {experience.map((job, index) => (
@@ -94,7 +85,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <ContactPanel />
     </main>
   );
 }

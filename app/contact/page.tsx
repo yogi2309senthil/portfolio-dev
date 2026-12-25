@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactComposer } from '@/components/ContactComposer';
 import { CopyEmail } from '@/components/CopyEmail';
-import { GradientField } from '@/components/GradientField';
 import { Reveal } from '@/components/Reveal';
 import { ClockWidget } from '@/components/widgets/ClockWidget';
 import { site } from '@/lib/site';
@@ -21,9 +20,8 @@ export default function ContactPage() {
           <ContactComposer />
         </Reveal>
         <Reveal as="div" index={1} className="contact-page-side">
-          <div className="contact-card">
-            <GradientField />
-            <h2>Prefer to write directly?</h2>
+          <div className="contact-direct">
+            <h2>Or write directly</h2>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <CopyEmail />
           </div>

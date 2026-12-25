@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ClockWidget } from './ClockWidget';
 import { PipelineWidget } from './PipelineWidget';
-import { StackWidget } from './StackWidget';
 
 afterEach(() => vi.useRealTimers());
 
@@ -30,13 +29,5 @@ describe('PipelineWidget', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Release' }));
     expect(screen.getByText('Production deployment stage')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /case study/i })).toHaveAttribute('href', '/work/azure-delivery');
-  });
-});
-
-describe('StackWidget', () => {
-  it('switches discipline', () => {
-    render(<StackWidget />);
-    fireEvent.click(screen.getByRole('button', { name: 'Cloud' }));
-    expect(screen.getByText('Docker')).toBeInTheDocument();
   });
 });

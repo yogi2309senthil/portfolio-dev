@@ -17,7 +17,7 @@ export function ProjectArtwork({ accent, compact = false }: Props) {
             <span><em>&quot;document_type&quot;</em>: <b>&quot;financial_statement&quot;</b>,</span>
             <span><em>&quot;fields&quot;</em>: <b>&quot;validated&quot;</b>,</span>
             <span><em>&quot;pipeline&quot;</em>: <b>&quot;complete&quot;</b></span>
-            <span>{'}'}<i className="caret" /></span>
+            <span>{'}'}</span>
           </div>
         </>
       )}
@@ -33,7 +33,7 @@ export function ProjectArtwork({ accent, compact = false }: Props) {
       )}
       {accent === 'sky' && (
         <div className="art-code art-pipeline">
-          <span className="art-title">BUILD / TEST / DEPLOY</span>
+          <span className="art-title">azure-pipelines.yml</span>
           <div className="art-stage"><span>Dev</span><i><b /></i></div>
           <div className="art-stage"><span>QA</span><i><b /></i></div>
           <div className="art-stage"><span>Prod</span><i><b /></i></div>

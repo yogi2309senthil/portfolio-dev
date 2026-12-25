@@ -4,10 +4,10 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 const LINES = 64;
-const STOPS = ['#8fcbff', '#2f8dff', '#0a4dff', '#0a2a8c', '#3d9bff'];
+const STOPS = ['#b9d3ff', '#5b91ff', '#0a4dff', '#5b91ff', '#b9d3ff'];
 
 /** Generative art: fine lines twisting together like a silk ribbon. */
-export function RibbonArt({ tone = 'spectrum' }: { tone?: 'spectrum' | 'light' }) {
+export function RibbonArt() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -31,7 +31,7 @@ export function RibbonArt({ tone = 'spectrum' }: { tone?: 'spectrum' | 'light' }
       ctx!.clearRect(0, 0, width, height);
       ctx!.strokeStyle = stroke;
       ctx!.lineWidth = 1.1;
-      ctx!.globalAlpha = tone === 'light' ? 0.3 : 0.62;
+      ctx!.globalAlpha = 0.62;
       for (let line = 0; line < LINES; line++) {
         const offset = line / (LINES - 1) - 0.5;
         ctx!.beginPath();
@@ -60,11 +60,9 @@ export function RibbonArt({ tone = 'spectrum' }: { tone?: 'spectrum' | 'light' }
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (tone === 'spectrum') {
-        const gradient = ctx.createLinearGradient(0, 0, width, 0);
-        STOPS.forEach((color, i) => gradient.addColorStop(i / (STOPS.length - 1), color));
-        stroke = gradient;
-      }
+      const gradient = ctx.createLinearGradient(0, 0, width, 0);
+      STOPS.forEach((color, i) => gradient.addColorStop(i / (STOPS.length - 1), color));
+      stroke = gradient;
       draw(4200);
     });
     sizeObserver.observe(canvas);
@@ -95,7 +93,7 @@ export function RibbonArt({ tone = 'spectrum' }: { tone?: 'spectrum' | 'light' }
       area?.removeEventListener('pointermove', follow);
       area?.removeEventListener('pointerleave', release);
     };
-  }, [reduceMotion, tone]);
+  }, [reduceMotion]);
 
-  return <canvas ref={ref} className={`ribbon ribbon--${tone}`} aria-hidden="true" />;
+  return <canvas ref={ref} className="ribbon" aria-hidden="true" />;
 }
