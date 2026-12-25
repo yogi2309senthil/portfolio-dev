@@ -1,47 +1,97 @@
 'use client';
 
 import type { PointerEvent } from 'react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { createTileField, type TileField } from '@/lib/tileField';
+
+const shapes = [
+  { id: 'cobalt', label: 'Documents' },
+  { id: 'midnight', label: 'APIs' },
+  { id: 'sky', label: 'Delivery' },
+] as const;
+
+const CYCLE_MS = 5200;
 
 export function HeroVisual() {
-  const ref = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fieldRef = useRef<TileField | null>(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const cycling = !paused && !reduceMotion;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const field = createTileField(canvas, Boolean(reduceMotion));
+    fieldRef.current = field;
+    return () => {
+      field?.destroy();
+      fieldRef.current = null;
+    };
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    fieldRef.current?.show(active);
+  }, [active, reduceMotion]);
+
+  useEffect(() => {
+    if (!cycling) return;
+    const timer = window.setTimeout(() => setActive((value) => (value + 1) % shapes.length), CYCLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, cycling]);
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    const el = ref.current;
+    const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    fieldRef.current?.point(x, y);
   }
 
   return (
-    <div
-      ref={ref}
-      className="hero-visual"
-      aria-label="Illustration of a document AI workflow from incoming document to structured output"
-      role="img"
-      onPointerMove={handlePointerMove}
-    >
-      <div className="hero-visual-noise" />
-      <div className="hero-visual-glow" />
-      <div className="visual-orbit visual-orbit-one" />
-      <div className="visual-orbit visual-orbit-two" />
-      <div className="floating-chip chip-left">DOCUMENT INTELLIGENCE <span>✳</span></div>
-      <div className="visual-dashboard">
-        <div className="dashboard-top"><div className="dashboard-dots"><i /><i /><i /></div><span>intelligence / workflow</span><span className="dashboard-top-right">SYSTEM DESIGN</span></div>
-        <div className="dashboard-content">
-          <div className="dashboard-eyebrow"><span className="pulse-dot" /> EXTRACTION PIPELINE <span>ACTIVE FLOW</span></div>
-          <div className="dashboard-document">
-            <div className="dashboard-file"><span className="dashboard-file-icon">▤</span><div><strong>Financial document</strong><span>Unstructured input</span></div></div>
-            <div className="dashboard-connection"><i /><span>CLASSIFY & READ</span><i /></div>
-            <div className="dashboard-transform"><span className="dashboard-transform-icon">✳</span><div><strong>AI extraction</strong><span>LLM + schema validation</span></div><span className="transform-signal">↗</span></div>
-          </div>
-          <div className="dashboard-result"><div className="dashboard-result-head"><span>STRUCTURED OUTPUT</span><span>✓ VALIDATED</span></div><div><span>document_type</span><strong>financial_statement</strong></div><div><span>extraction</span><strong>completed</strong></div><div><span>status</span><strong>ready_for_use</strong></div></div>
-        </div>
-        <div className="dashboard-footer"><span>INPUT → INTELLIGENCE → OUTPUT</span><span>SYS / 001</span></div>
+    <div className="hero-visual">
+      <div
+        ref={stageRef}
+        className="hero-stage"
+        role="img"
+        aria-label="Illustration of a document AI workflow: scattered tiles sort themselves into a document, an API and a delivery pipeline"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => fieldRef.current?.point(-9999, -9999)}
+      >
+        <canvas ref={canvasRef} />
       </div>
-      <div className="floating-chip chip-right"><span className="chip-sparkle">✦</span> MADE FOR PRODUCTION</div>
-      <div className="visual-note">CONCEPTUAL SYSTEM VIEW — NOT A LIVE CLIENT DASHBOARD</div>
+      <div className="hero-controls">
+        <div className="shape-switch" role="group" aria-label="Choose an illustration">
+          {shapes.map((shape, index) => (
+            <button
+              key={shape.id}
+              type="button"
+              aria-pressed={index === active}
+              onClick={() => {
+                setActive(index);
+                setPaused(true);
+              }}
+            >
+              {shape.label}
+            </button>
+          ))}
+        </div>
+        {!reduceMotion && (
+          <button
+            type="button"
+            className="shape-pause"
+            aria-label={paused ? 'Play illustration' : 'Pause illustration'}
+            onClick={() => setPaused((value) => !value)}
+          >
+            <span aria-hidden="true" className={paused ? 'icon-play' : 'icon-pause'} />
+          </button>
+        )}
+      </div>
+      <p className="hero-note">Conceptual illustration, not a live client dashboard</p>
     </div>
   );
 }

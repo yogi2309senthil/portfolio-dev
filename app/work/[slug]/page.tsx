@@ -29,32 +29,22 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main id="main-content" className="case-page">
-      <section className="case-hero">
-        <div className="container">
-          <Link href="/#work" className="back-link"><span aria-hidden="true">←</span> ALL PROJECTS</Link>
+      <section className="container case-hero">
+        <div className="case-hero-inner">
+          <Link href="/work" className="back-link"><span aria-hidden="true">←</span> All work</Link>
           <Reveal as="div" className="case-heading">
-            <p className="section-kicker"><span>{project.number}</span> / {project.category}</p>
             <h1>{project.title}</h1>
-            <p className="case-intro">{project.overview}</p>
+            <p>{project.overview}</p>
+            <p className="case-role">My role: {project.role}</p>
           </Reveal>
-          <div className="case-hero-detail">
-            <div><span>MY ROLE</span><p>{project.role}</p></div>
-            <div><span>FOCUS</span><p>{project.category}</p></div>
-            <div><span>SELECTED WORK</span><p>Enterprise client programme</p></div>
-          </div>
+          <div className="project-panel"><ProjectArtwork accent={project.accent} compact /></div>
         </div>
       </section>
 
-      <section className="case-art-section" aria-label="Illustration for the engineering workstream">
-        <Reveal as="div" className="container">
-          <ProjectArtwork accent={project.accent} compact />
-        </Reveal>
-      </section>
-
-      <section className="case-metrics-section">
-        <div className="container case-metrics-grid">
+      <section className="container case-facts" aria-label="Project highlights">
+        <div className="numbers-grid">
           {project.highlights.map((item, i) => (
-            <Reveal as="div" className="case-metric" key={item.label} index={i} step={0.1}>
+            <Reveal as="div" key={item.label} index={i} step={0.08}>
               <strong>{item.value}</strong>
               <p>{item.label}</p>
             </Reveal>
@@ -62,41 +52,28 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section case-story">
-        <div className="container case-story-grid">
-          <div>
-            <p className="section-kicker"><span>01</span> / CONTEXT</p>
-            <h2>The problem,<br /><span className="text-muted">then the approach.</span></h2>
-          </div>
-          <div className="case-story-copy">
-            <Reveal as="div">
-              <span>THE CHALLENGE</span>
-              <p>{project.challenge}</p>
-            </Reveal>
-            <Reveal as="div" index={1}>
-              <span>WHAT I BUILT</span>
-              <p>{project.approach}</p>
-            </Reveal>
-          </div>
+      <section className="section">
+        <div className="container case-story">
+          <Reveal as="div">
+            <h2>The challenge</h2>
+            <p>{project.challenge}</p>
+          </Reveal>
+          <Reveal as="div" index={1}>
+            <h2>What I built</h2>
+            <p>{project.approach}</p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="section architecture-section">
+      <section className="section">
         <div className="container">
-          <div className="architecture-heading">
-            <div>
-              <p className="section-kicker"><span>02</span> / SYSTEM DESIGN</p>
-              <h2>A clear path<br /><span className="text-muted">through the system.</span></h2>
-            </div>
+          <div className="section-heading">
+            <h2>A clear path through the system.</h2>
             <p>Simplified conceptual flow based on the responsibilities described in my résumé. Internal client implementation details are intentionally excluded.</p>
           </div>
-          <ol className="architecture-grid">
+          <ol className="flow">
             {project.architecture.map((step, i) => (
               <Reveal as="li" key={step.title} index={i} step={0.08}>
-                <div className="architecture-top">
-                  <span>{String(i + 1).padStart(2, '0')}</span>
-                  <span aria-hidden="true">{i === project.architecture.length - 1 ? '✓' : '→'}</span>
-                </div>
                 <h3>{step.title}</h3>
                 <p>{step.detail}</p>
               </Reveal>
@@ -105,51 +82,34 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section decisions-section">
-        <div className="container decisions-grid">
+      <section className="section">
+        <div className="container decisions">
+          <h2>Details that make it dependable.</h2>
           <div>
-            <p className="section-kicker"><span>03</span> / THE ENGINEERING</p>
-            <h2>Details that<br /><span className="text-muted">make it dependable.</span></h2>
-          </div>
-          <div className="decisions-list">
-            {project.decisions.map((item, i) => (
-              <Reveal as="article" key={item.title} index={i} step={0.1}>
-                <span>0{i + 1}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.explanation}</p>
-                </div>
+            {project.decisions.map((item) => (
+              <Reveal as="article" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.explanation}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section outcome-section">
-        <div className="grain-overlay" aria-hidden="true" />
-        <div className="container outcome-grid">
-          <Reveal as="div">
-            <p className="section-kicker light-kicker"><span>04</span> / THE OUTCOME</p>
-            <h2>Built to deliver.</h2>
-            <p>{project.outcome}</p>
-          </Reveal>
-          <Reveal as="div" index={1}>
-            <span>TECHNOLOGIES & PRACTICES</span>
-            <div className="outcome-tags">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
-            <div className="case-privacy-note">The project information here represents selected professional contributions. This site does not disclose client identities, confidential data, private source code, or unverified performance metrics.</div>
-          </Reveal>
-        </div>
+      <section className="container section">
+        <Reveal as="div">
+          <h2>Built to deliver.</h2>
+          <p className="outcome-text">{project.outcome}</p>
+          <p>{project.stack.join(', ')}</p>
+          <p className="fine-print">The project information here represents selected professional contributions. This site does not disclose client identities, confidential data, private source code, or unverified performance metrics.</p>
+        </Reveal>
       </section>
 
-      <section className="next-case-section">
-        <div className="container">
-          <p>UP NEXT / {nextProject.number}</p>
-          <Link href={`/work/${nextProject.slug}`}>
-            <span>{nextProject.shortTitle}</span>
-            <span className="next-arrow"><Arrow diagonal /></span>
-          </Link>
-          <Link className="back-all" href="/#work">← Return to all work</Link>
-        </div>
+      <section className="container next-case">
+        <Link href={`/work/${nextProject.slug}`} className="next-link">
+          <span>Next project</span>
+          <strong>{nextProject.shortTitle} <Arrow /></strong>
+        </Link>
       </section>
     </main>
   );

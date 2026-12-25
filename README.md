@@ -1,12 +1,14 @@
 # Yogeshwaran — Engineering Portfolio
 
-A responsive, editorial portfolio for Yogeshwaran Senthilkumar, focused on selected enterprise engineering work in Document AI, FastAPI integrations, and Azure delivery pipelines.
+A vibrant, responsive portfolio for Yogeshwaran Senthilkumar, focused on selected enterprise engineering work in Document AI, FastAPI integrations, and Azure delivery pipelines.
 
 ## Tech stack
 
 - Next.js 15 App Router and React 19
 - TypeScript with strict mode
-- Custom, responsive CSS (no CSS/UI component dependency)
+- Custom, responsive CSS (no CSS/UI component dependency), set in Poppins, JetBrains Mono and Doto
+- Framer Motion for scroll effects and canvas art (`lib/tileField.ts`, `components/RibbonArt.tsx`)
+- An interactive terminal; add commands in `lib/terminal.ts`
 - Native SVG, semantic HTML and accessible interactive controls
 - Vercel-compatible static project routes
 
@@ -43,21 +45,29 @@ The Hobby tier is available for eligible personal and non-commercial use subject
 
 ```text
 app/
-  page.tsx                   Homepage
+  page.tsx                   Homepage: hero, projects, widgets
+  work/page.tsx              All projects, with a technology picker
+  about/page.tsx             Background, stack and career
+  contact/page.tsx           Email composer and contact details
   layout.tsx                 Layout, metadata, header and footer
   globals.css                Design tokens, layout and breakpoints
   not-found.tsx              Accessible fallback page
   work/[slug]/page.tsx       Case-study pages with static parameters
 components/
+  widgets/                   Pipeline, clock and documents widgets
+  CommandPalette.tsx         Quick search (Cmd/Ctrl + K)
+  WorkIndex.tsx              Project list and technology picker
+  ContactComposer.tsx        Prepares an email draft in the visitor's mail app
   Header.tsx                 Responsive navigation
   Footer.tsx                 Footer links
   CopyEmail.tsx              Clipboard interaction with mailto fallback
-  HeroVisual.tsx             Illustrative document workflow visual
+  HeroVisual.tsx             Hero tiles that sort into a document, API and pipeline
   ProjectArtwork.tsx         CSS/HTML illustrations for case studies
   Arrow.tsx                  Directional affordance
 lib/
   site.ts                    Bio, contact information, capabilities, career
   projects.ts                Case-study content, stage diagrams and decisions
+  commands.ts                Entries in the quick search
 public/
   Yogeshwaran_Senthilkumar_Public_Resume.pdf
 ```
@@ -66,6 +76,7 @@ public/
 
 - **Contact**: Edit `lib/site.ts` to update your email and location.
 - **Selected work**: Edit `lib/projects.ts` — each project automatically gets a homepage card and detailed case-study route.
+- **Career**: Edit `experience` in `lib/site.ts`.
 - **Visuals**: Edit `components/ProjectArtwork.tsx` and `components/HeroVisual.tsx`.
 - **Styling**: Edit `app/globals.css` for the palette, layout, motion and responsive breakpoints.
 - **Résumé**: Replace `public/Yogeshwaran_Senthilkumar_Public_Resume.pdf`, and adjust `resumePath` in `lib/site.ts` if renaming it.

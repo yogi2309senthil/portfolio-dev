@@ -1,6 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { HeroVisual } from './HeroVisual';
+
+const point = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/tileField', () => ({
+  createTileField: () => ({ show: vi.fn(), point, destroy: vi.fn() }),
+}));
 
 describe('HeroVisual', () => {
   it('exposes a labelled image role for assistive tech', () => {
@@ -15,13 +20,13 @@ describe('HeroVisual', () => {
     expect(screen.getByText(/not a live client dashboard/i)).toBeInTheDocument();
   });
 
-  it('updates the pointer position custom properties on move', () => {
+  it('passes the pointer position to the tiles, relative to the stage', () => {
     render(<HeroVisual />);
     const visual = screen.getByRole('img', { name: /illustration of a document ai workflow/i });
 
     visual.getBoundingClientRect = () => ({
-      left: 0,
-      top: 0,
+      left: 20,
+      top: 30,
       right: 400,
       bottom: 300,
       width: 400,
@@ -35,7 +40,23 @@ describe('HeroVisual', () => {
       new PointerEvent('pointermove', { clientX: 120, clientY: 80, bubbles: true }),
     );
 
-    expect(visual.style.getPropertyValue('--mx')).toBe('120px');
-    expect(visual.style.getPropertyValue('--my')).toBe('80px');
+    expect(point).toHaveBeenCalledWith(100, 50);
+  });
+
+  it('switches the illustration and stops cycling when a shape is chosen', () => {
+    render(<HeroVisual />);
+    expect(screen.getByRole('button', { name: 'Documents' })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delivery' }));
+
+    expect(screen.getByRole('button', { name: 'Delivery' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Documents' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Play illustration' })).toBeInTheDocument();
+  });
+
+  it('can be paused', () => {
+    render(<HeroVisual />);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause illustration' }));
+    expect(screen.getByRole('button', { name: 'Play illustration' })).toBeInTheDocument();
   });
 });

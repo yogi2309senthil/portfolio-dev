@@ -8,7 +8,7 @@ export type Project = {
   overview: string;
   role: string;
   emphasis: string;
-  accent: 'blue' | 'violet' | 'lime';
+  accent: 'cobalt' | 'midnight' | 'sky';
   stack: string[];
   highlights: { value: string; label: string }[];
   challenge: string;
@@ -30,7 +30,7 @@ export const projects: Project[] = [
       'Selected work from an enterprise document-intelligence programme: identifying incoming financial files, directing them to the appropriate extraction flow, and transforming document content into validated structured fields.',
     role: 'AI application development · backend engineering · client delivery',
     emphasis: '100,000+',
-    accent: 'blue',
+    accent: 'cobalt',
     stack: ['Python', 'LLMs', 'OCR', 'Pydantic', 'Async processing', 'Azure AI'],
     highlights: [
       { value: '100K+', label: 'documents processed across the pipeline' },
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       'A collection of production backend and integrations responsibilities: implementing service endpoints, validation and authentication, and connecting external systems to client workflows.',
     role: 'Backend engineering · integration delivery',
     emphasis: 'API-first',
-    accent: 'violet',
+    accent: 'midnight',
     stack: ['Python', 'FastAPI', 'Pydantic', 'REST', 'OAuth 2.0', 'C# / .NET'],
     highlights: [
       { value: 'Async', label: 'FastAPI services and background jobs' },
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       'Selected platform engineering responsibilities focused on reproducible deployment, environment separation, secure configuration, and containerized services.',
     role: 'Cloud delivery · DevOps · release engineering',
     emphasis: 'Dev → Prod',
-    accent: 'lime',
+    accent: 'sky',
     stack: ['Azure DevOps', 'YAML', 'Docker', 'CI/CD', 'Variable groups', 'Service connections'],
     highlights: [
       { value: '3 stages', label: 'development, QA and production environments' },
