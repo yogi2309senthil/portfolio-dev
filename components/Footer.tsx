@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-identity">
-          <Link href="/" className="footer-logo" aria-label="Back to homepage">y<span>.</span></Link>
+          <Link href="/" className="logo-mark" aria-label="Back to homepage">y</Link>
           <span>Built with intent. Designed to last.</span>
         </div>
         <div className="footer-links">

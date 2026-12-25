@@ -1,12 +1,13 @@
 # Yogeshwaran — Engineering Portfolio
 
-A responsive, editorial portfolio for Yogeshwaran Senthilkumar, focused on selected enterprise engineering work in Document AI, FastAPI integrations, and Azure delivery pipelines.
+A vibrant, responsive portfolio for Yogeshwaran Senthilkumar, focused on selected enterprise engineering work in Document AI, FastAPI integrations, and Azure delivery pipelines.
 
 ## Tech stack
 
 - Next.js 15 App Router and React 19
 - TypeScript with strict mode
-- Custom, responsive CSS (no CSS/UI component dependency)
+- Custom, responsive CSS (no CSS/UI component dependency), set in Poppins
+- Framer Motion for scroll effects and a canvas hero illustration (`lib/tileField.ts`)
 - Native SVG, semantic HTML and accessible interactive controls
 - Vercel-compatible static project routes
 
@@ -52,7 +53,7 @@ components/
   Header.tsx                 Responsive navigation
   Footer.tsx                 Footer links
   CopyEmail.tsx              Clipboard interaction with mailto fallback
-  HeroVisual.tsx             Illustrative document workflow visual
+  HeroVisual.tsx             Hero tiles that sort into a document, API and pipeline
   ProjectArtwork.tsx         CSS/HTML illustrations for case studies
   Arrow.tsx                  Directional affordance
 lib/

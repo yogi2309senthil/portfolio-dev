@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { HeroVisual } from './HeroVisual';
 
@@ -37,5 +37,22 @@ describe('HeroVisual', () => {
 
     expect(visual.style.getPropertyValue('--mx')).toBe('120px');
     expect(visual.style.getPropertyValue('--my')).toBe('80px');
+  });
+
+  it('switches the illustration and stops cycling when a shape is chosen', () => {
+    render(<HeroVisual />);
+    expect(screen.getByRole('button', { name: 'Documents' })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delivery' }));
+
+    expect(screen.getByRole('button', { name: 'Delivery' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Documents' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Play illustration' })).toBeInTheDocument();
+  });
+
+  it('can be paused', () => {
+    render(<HeroVisual />);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause illustration' }));
+    expect(screen.getByRole('button', { name: 'Play illustration' })).toBeInTheDocument();
   });
 });
