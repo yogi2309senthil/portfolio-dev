@@ -3,28 +3,28 @@ import { describe, expect, it } from 'vitest';
 import { ProjectArtwork } from './ProjectArtwork';
 
 describe('ProjectArtwork', () => {
-  it('renders the document illustration for the blue accent', () => {
-    render(<ProjectArtwork accent="blue" />);
+  it('renders the document illustration for the cobalt accent', () => {
+    render(<ProjectArtwork accent="cobalt" />);
     expect(screen.getByText('financial_report.pdf')).toBeInTheDocument();
   });
 
-  it('renders the API illustration for the violet accent', () => {
-    render(<ProjectArtwork accent="violet" />);
+  it('renders the API illustration for the midnight accent', () => {
+    render(<ProjectArtwork accent="midnight" />);
     expect(screen.getByText('/v1/process')).toBeInTheDocument();
   });
 
-  it('renders the pipeline illustration for the lime accent', () => {
-    render(<ProjectArtwork accent="lime" />);
-    expect(screen.getByText('BUILD / TEST / DEPLOY')).toBeInTheDocument();
+  it('renders the pipeline illustration for the sky accent', () => {
+    render(<ProjectArtwork accent="sky" />);
+    expect(screen.getByText('azure-pipelines.yml')).toBeInTheDocument();
   });
 
   it('applies the compact modifier class when requested', () => {
-    const { container } = render(<ProjectArtwork accent="blue" compact />);
+    const { container } = render(<ProjectArtwork accent="cobalt" compact />);
     expect(container.firstElementChild).toHaveClass('project-art--compact');
   });
 
   it('is decorative and hidden from assistive tech', () => {
-    const { container } = render(<ProjectArtwork accent="blue" />);
+    const { container } = render(<ProjectArtwork accent="cobalt" />);
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
   });
 });

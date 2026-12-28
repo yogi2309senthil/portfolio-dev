@@ -19,6 +19,9 @@ class MockIntersectionObserver implements IntersectionObserver {
 }
 
 if (typeof window !== 'undefined') {
+  // jsdom has no canvas; components must cope with a missing 2D context.
+  HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
+
   window.IntersectionObserver = window.IntersectionObserver ?? (MockIntersectionObserver as unknown as typeof IntersectionObserver);
 
   window.matchMedia =

@@ -4,10 +4,10 @@ import { Footer } from './Footer';
 import { site } from '@/lib/site';
 
 describe('Footer', () => {
-  it('links to the projects and about sections', () => {
+  it('links to the work and about pages', () => {
     render(<Footer />);
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/#work');
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/#about');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   });
 
   it('links to the email and résumé', () => {
