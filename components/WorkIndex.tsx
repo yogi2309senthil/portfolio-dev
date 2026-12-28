@@ -31,9 +31,11 @@ export function WorkIndex() {
               <div className="project-panel"><ProjectArtwork accent={project.accent} /></div>
               <div className="work-info">
                 <h2>{project.shortTitle}</h2>
-                <p>{project.teaser}</p>
-                <p className="work-tech">{project.stack.join(', ')}</p>
-                <span className="text-link">Read case study <Arrow /></span>
+                <dl>
+                  <div><dt>The need</dt><dd>{project.need}</dd></div>
+                  <div><dt>The result</dt><dd>{project.result}</dd></div>
+                </dl>
+                <span className="text-link">See how it worked <Arrow /></span>
               </div>
             </Link>
           </li>

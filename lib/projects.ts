@@ -5,6 +5,8 @@ export type Project = {
   title: string;
   shortTitle: string;
   teaser: string;
+  need: string;
+  result: string;
   overview: string;
   role: string;
   emphasis: string;
@@ -26,6 +28,8 @@ export const projects: Project[] = [
     title: 'Turning unstructured financial documents into usable data.',
     shortTitle: 'Financial Document Intelligence',
     teaser: 'A classification-to-extraction pipeline built to process high-volume financial documents reliably.',
+    need: 'Financial files arrived in many types and layouts, and their data had to be checked before anyone could use it.',
+    result: 'A pipeline that sorts, reads and validates files, with more than 100,000 documents processed.',
     overview:
       'Selected work from an enterprise document-intelligence programme: identifying incoming financial files, directing them to the appropriate extraction flow, and transforming document content into validated structured fields.',
     role: 'AI application development · backend engineering · client delivery',
@@ -76,6 +80,8 @@ export const projects: Project[] = [
     title: 'Connecting enterprise systems without fragile handoffs.',
     shortTitle: 'Enterprise API & Integrations',
     teaser: 'Async FastAPI services and third-party API connections designed around reliable data exchange.',
+    need: 'Client workflows relied on outside services, each with its own data formats, logins and limits.',
+    result: 'Documented APIs and integrations that handle limits, retries and errors in one consistent way.',
     overview:
       'A collection of production backend and integrations responsibilities: implementing service endpoints, validation and authentication, and connecting external systems to client workflows.',
     role: 'Backend engineering · integration delivery',
@@ -126,6 +132,8 @@ export const projects: Project[] = [
     title: 'Making deployment a repeatable engineering practice.',
     shortTitle: 'Azure Delivery Pipelines',
     teaser: 'Multi-stage Azure DevOps YAML workflows bringing builds, tests, and deployment into one delivery path.',
+    need: 'Every release needed the same build, test and deployment steps across separate environments.',
+    result: 'Automated, repeatable releases across development, QA and production.',
     overview:
       'Selected platform engineering responsibilities focused on reproducible deployment, environment separation, secure configuration, and containerized services.',
     role: 'Cloud delivery · DevOps · release engineering',

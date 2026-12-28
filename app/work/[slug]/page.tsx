@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Arrow } from '@/components/Arrow';
+import { ContactPanel } from '@/components/ContactPanel';
 import { ProjectArtwork } from '@/components/ProjectArtwork';
 import { Reveal } from '@/components/Reveal';
 import { getProject, projects } from '@/lib/projects';
@@ -59,8 +60,12 @@ export default async function ProjectPage({ params }: Props) {
             <p>{project.challenge}</p>
           </Reveal>
           <Reveal as="div" index={1}>
-            <h2>What I built</h2>
+            <h2>What I did</h2>
             <p>{project.approach}</p>
+          </Reveal>
+          <Reveal as="div" index={2}>
+            <h2>The result</h2>
+            <p>{project.outcome}</p>
           </Reveal>
         </div>
       </section>
@@ -68,8 +73,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="section">
         <div className="container">
           <div className="section-heading">
-            <h2>A clear path through the system.</h2>
-            <p>Simplified conceptual flow based on the responsibilities described in my résumé. Internal client implementation details are intentionally excluded.</p>
+            <h2>How it works</h2>
+            <p>A simplified view. Client-specific details are left out.</p>
           </div>
           <ol className="flow">
             {project.architecture.map((step, i) => (
@@ -84,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className="section">
         <div className="container decisions">
-          <h2>Details that make it dependable.</h2>
+          <h2>Choices that mattered</h2>
           <div>
             {project.decisions.map((item) => (
               <Reveal as="article" key={item.title}>
@@ -97,12 +102,9 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       <section className="container section">
-        <Reveal as="div">
-          <h2>Built to deliver.</h2>
-          <p className="outcome-text">{project.outcome}</p>
-          <p>{project.stack.join(', ')}</p>
-          <p className="fine-print">The project information here represents selected professional contributions. This site does not disclose client identities, confidential data, private source code, or unverified performance metrics.</p>
-        </Reveal>
+        <h2>Tools used</h2>
+        <p className="outcome-text">{project.stack.join(', ')}</p>
+        <p className="fine-print">This page describes my own contribution to a client programme. Client names, private data and source code are not shown.</p>
       </section>
 
       <section className="container next-case">
@@ -111,6 +113,7 @@ export default async function ProjectPage({ params }: Props) {
           <strong>{nextProject.shortTitle} <Arrow /></strong>
         </Link>
       </section>
+      <ContactPanel />
     </main>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
 import { Arrow } from '@/components/Arrow';
+import { ContactPanel } from '@/components/ContactPanel';
 import { Reveal } from '@/components/Reveal';
-import { Terminal } from '@/components/Terminal';
 import { TimelineRail } from '@/components/TimelineRail';
 import { capabilities, experience, site } from '@/lib/site';
 
@@ -15,8 +15,8 @@ export default function AboutPage() {
   return (
     <main id="main-content">
       <section className="container page-hero">
-        <Reveal as="h1">I work across the whole problem.</Reveal>
-        <Reveal as="p" index={1}>I&apos;m Yogeshwaran Senthilkumar, an AI application developer with a background in backend systems and client-facing delivery.</Reveal>
+        <Reveal as="h1">I&apos;m Yogeshwaran. I like messy problems.</Reveal>
+        <Reveal as="p" index={1}>I&apos;m an AI application developer at Payoda Technologies. I work directly with client teams to turn loosely defined requirements into software they can rely on.</Reveal>
         <Reveal as="div" index={2}>
           <a className="text-link" href={site.resumePath} target="_blank" rel="noopener noreferrer">View résumé <Arrow diagonal /></a>
         </Reveal>
@@ -25,9 +25,14 @@ export default function AboutPage() {
       <section className="container about-story">
         <div>
           <p>I like finding the shape of an ambiguous problem, making its trade-offs understandable, and turning it into software that can be maintained long after the first release.</p>
-          <p>My work spans requirements workshops, building services and AI workflows, third-party integrations, infrastructure pipelines, stakeholder demos, and UAT support.</p>
+          <p>That means I&apos;m there for the whole job: the first workshops, the build, the demos, the testing and the launch. You deal with the person doing the work.</p>
         </div>
-        <Terminal />
+        <dl className="facts">
+          <div><dt>Based in</dt><dd>{site.location}</dd></div>
+          <div><dt>Working at</dt><dd>Payoda Technologies</dd></div>
+          <div><dt>Languages</dt><dd>English (professional), Tamil (native)</dd></div>
+          <div><dt>Education</dt><dd>B.E. Electronics &amp; Communication, Kongu Engineering College</dd></div>
+        </dl>
       </section>
 
       <section className="section" aria-label="Experience highlights">
@@ -49,7 +54,7 @@ export default function AboutPage() {
 
       <section className="section" id="expertise" aria-labelledby="expertise-heading">
         <div className="container">
-          <h2 id="expertise-heading" className="section-heading">A focused stack.</h2>
+          <h2 id="expertise-heading" className="section-heading">What I work with</h2>
           <div className="capabilities">
             {capabilities.map((capability, index) => (
               <Reveal as="article" className="capability" key={capability.title} index={index} step={0.06}>
@@ -85,6 +90,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <ContactPanel />
     </main>
   );
 }

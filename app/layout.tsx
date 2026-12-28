@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Poppins } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
-import { CommandPalette } from '@/components/CommandPalette';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
@@ -29,13 +28,12 @@ export const metadata: Metadata = {
     default: `${site.name} — AI Engineer & Developer`,
     template: `%s | ${site.name}`,
   },
-  description:
-    'Portfolio of Yogeshwaran Senthilkumar, AI Application Developer and Forward Deployed Engineer building document intelligence, reliable APIs and Azure delivery pipelines.',
+  description: 'I build document automation, APIs and cloud delivery for enterprise clients, working directly with your team from the first conversation to launch.',
   applicationName: `${site.name} Portfolio`,
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   openGraph: {
     title: `${site.name} — AI Engineer & Developer`,
-    description: 'Selected engineering work across Document AI, backend services, and cloud delivery.',
+    description: 'I build document automation, APIs and cloud delivery for enterprise clients, working directly with your team from the first conversation to launch.',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -56,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           {children}
           <Footer />
-          <CommandPalette />
         </MotionConfig>
       </body>
     </html>

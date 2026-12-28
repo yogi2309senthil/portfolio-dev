@@ -15,8 +15,8 @@ export default function ContactPage() {
     <main id="main-content">
       <section className="container contact-page">
         <Reveal as="div" className="contact-page-intro">
-          <h1>Let&apos;s talk.</h1>
-          <p>AI applications, document workflows, API architecture, or simply a good technical conversation — my inbox is open.</p>
+          <h1>Tell me about your project.</h1>
+          <p>Rough ideas are fine. Tell me what you&apos;re trying to solve and who it&apos;s for, and we can work out the rest together.</p>
           <ContactComposer />
         </Reveal>
         <Reveal as="div" index={1} className="contact-page-side">

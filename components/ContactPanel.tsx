@@ -5,9 +5,9 @@ export function ContactPanel() {
   return (
     <section className="contact container" id="contact" aria-labelledby="contact-heading">
       <Reveal as="div">
-        <h2 id="contact-heading">Have a complex problem?</h2>
-        <p>AI applications, document workflows, APIs, or simply a good technical conversation. My inbox is open.</p>
-        <Link href="/contact" className="btn">Let&apos;s talk</Link>
+        <h2 id="contact-heading">Have a project in mind?</h2>
+        <p>Tell me what you&apos;re trying to solve, even if the requirements are still rough.</p>
+        <Link href="/contact" className="btn">Start a conversation</Link>
       </Reveal>
     </section>
   );

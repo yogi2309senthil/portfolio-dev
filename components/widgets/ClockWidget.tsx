@@ -18,7 +18,7 @@ export function ClockWidget() {
 
   return (
     <article className="widget widget-clock">
-      <h3>Erode, India</h3>
+      <h3>My local time in Erode, India</h3>
       <p className="widget-figure">
         {time ? <time dateTime={`${pad(time.hour)}:${pad(time.minute)}`}>{pad(time.hour)}:{pad(time.minute)}</time> : '--:--'}
       </p>

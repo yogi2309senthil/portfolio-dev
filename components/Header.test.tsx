@@ -7,6 +7,7 @@ describe('Header', () => {
   it('renders the primary navigation links', () => {
     render(<Header />);
     expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/#services');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
   });

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createTileField, inShape, mixPalette } from './tileField';
+import { createTileField, inInitials, mixPalette } from './tileField';
 
 describe('mixPalette', () => {
   it('returns the end stops and clamps out-of-range values', () => {
@@ -10,12 +10,11 @@ describe('mixPalette', () => {
   });
 });
 
-describe('inShape', () => {
-  it.each([0, 1, 2])('fills part of the grid for shape %i', (shape) => {
-    let filled = 0;
-    for (let row = 0; row < 34; row++) for (let col = 0; col < 34; col++) if (inShape(shape, col, row)) filled++;
-    expect(filled).toBeGreaterThan(150);
-    expect(filled).toBeLessThan(34 * 34);
+describe('inInitials', () => {
+  it('fills the letters and leaves the gap between them empty', () => {
+    expect(inInitials(0, 6)).toBe(true);
+    expect(inInitials(24, 6)).toBe(true);
+    for (let row = 0; row < 36; row++) expect(inInitials(17, row)).toBe(false);
   });
 });
 
@@ -27,7 +26,7 @@ describe('createTileField', () => {
     expect(createTileField(canvas, false)).toBeNull();
   });
 
-  it('draws the finished shape without animating when motion is reduced', () => {
+  it('draws the finished initials without animating when motion is reduced', () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
     const raf = vi.fn();
     vi.stubGlobal('requestAnimationFrame', raf);
@@ -40,10 +39,7 @@ describe('createTileField', () => {
     });
 
     const field = createTileField(canvas, true);
-    const drawn = ctx.fill.mock.calls.length;
-    expect(drawn).toBeGreaterThan(150);
-    field?.show(2);
-    expect(ctx.fill.mock.calls.length).toBeGreaterThan(drawn);
+    expect(ctx.fill.mock.calls.length).toBeGreaterThan(150);
     expect(raf).not.toHaveBeenCalled();
     field?.destroy();
   });

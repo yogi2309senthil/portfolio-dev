@@ -8,7 +8,6 @@ A vibrant, responsive portfolio for Yogeshwaran Senthilkumar, focused on selecte
 - TypeScript with strict mode
 - Custom, responsive CSS (no CSS/UI component dependency), set in Poppins, JetBrains Mono and Doto
 - Framer Motion for scroll effects and canvas art (`lib/tileField.ts`, `components/RibbonArt.tsx`)
-- An interactive terminal; add commands in `lib/terminal.ts`
 - Native SVG, semantic HTML and accessible interactive controls
 - Vercel-compatible static project routes
 
@@ -45,7 +44,7 @@ The Hobby tier is available for eligible personal and non-commercial use subject
 
 ```text
 app/
-  page.tsx                   Homepage: hero, projects, widgets
+  page.tsx                   Homepage: introduction, client work, services, process
   work/page.tsx              All projects, with a technology picker
   about/page.tsx             Background, stack and career
   contact/page.tsx           Email composer and contact details
@@ -54,20 +53,18 @@ app/
   not-found.tsx              Accessible fallback page
   work/[slug]/page.tsx       Case-study pages with static parameters
 components/
-  widgets/                   Pipeline, clock and documents widgets
-  CommandPalette.tsx         Quick search (Cmd/Ctrl + K)
+  widgets/ClockWidget.tsx    My local time, on the contact page
   WorkIndex.tsx              Project list and technology picker
   ContactComposer.tsx        Prepares an email draft in the visitor's mail app
   Header.tsx                 Responsive navigation
   Footer.tsx                 Footer links
   CopyEmail.tsx              Clipboard interaction with mailto fallback
-  HeroVisual.tsx             Hero tiles that sort into a document, API and pipeline
+  HeroVisual.tsx             My initials, built from code characters
   ProjectArtwork.tsx         CSS/HTML illustrations for case studies
   Arrow.tsx                  Directional affordance
 lib/
-  site.ts                    Bio, contact information, capabilities, career
+  site.ts                    Contact details, services, process, skills, career
   projects.ts                Case-study content, stage diagrams and decisions
-  commands.ts                Entries in the quick search
 public/
   Yogeshwaran_Senthilkumar_Public_Resume.pdf
 ```
@@ -75,6 +72,7 @@ public/
 ## Customize
 
 - **Contact**: Edit `lib/site.ts` to update your email and location.
+- **Services and process**: Edit `services` and `workSteps` in `lib/site.ts`.
 - **Selected work**: Edit `lib/projects.ts` — each project automatically gets a homepage card and detailed case-study route.
 - **Career**: Edit `experience` in `lib/site.ts`.
 - **Visuals**: Edit `components/ProjectArtwork.tsx` and `components/HeroVisual.tsx`.
